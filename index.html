@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Форма — Плюстары жана Минустары</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --blue: #1e3a5f;
+  --gold: #c9a84c;
+  --light: #f8f5ef;
+  --white: #fff;
+  --green: #2d7a4f;
+  --red: #b53030;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #0d1b2a;
+  color: #222;
+  overflow-x: hidden;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 2rem;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://komionline.ru/uploads/2015/04/conference_166_1.jpg');
+  background-size: cover;
+  background-position: center top;
+  filter: brightness(0.35) saturate(0.7);
+  transform: scale(1.05);
+  animation: bgzoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes bgzoom {
+  from { transform: scale(1.05); }
+  to   { transform: scale(1.12); }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(13,27,42,0.4) 0%, rgba(13,27,42,0.85) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 800px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(201,168,76,0.18);
+  border: 1.5px solid rgba(201,168,76,0.5);
+  color: #e8c96a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  padding: 7px 22px;
+  border-radius: 30px;
+  margin-bottom: 1.4rem;
+  animation: fadeUp 0.8s 0.1s both;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  color: #fff;
+  line-height: 1.15;
+  animation: fadeUp 0.8s 0.25s both;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+}
+
+.hero h1 em {
+  color: #e8c96a;
+  font-style: normal;
+}
+
+.hero-sub {
+  color: rgba(255,255,255,0.55);
+  font-size: 1rem;
+  margin-top: 0.6rem;
+  animation: fadeUp 0.8s 0.35s both;
+  letter-spacing: 1px;
+}
+
+.hero-flags {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-top: 2rem;
+  animation: fadeUp 0.8s 0.45s both;
+}
+
+.flag-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 6px 16px;
+  border-radius: 20px;
+  color: rgba(255,255,255,0.8);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255,255,255,0.4);
+  font-size: 11px;
+  letter-spacing: 2px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.scroll-hint svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== FLOATING UNIFORM SECTION ===== */
+.uniform-showcase {
+  background: linear-gradient(135deg, #0d1b2a 0%, #1a2e44 100%);
+  padding: 5rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.uniform-showcase::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c9a84c, transparent);
+}
+
+.showcase-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.showcase-sub {
+  color: rgba(255,255,255,0.45);
+  font-size: 0.9rem;
+  margin-bottom: 3rem;
+}
+
+.uniform-float-wrap {
+  display: inline-block;
+  position: relative;
+  margin: 0 auto;
+}
+
+.uniform-img {
+  width: 280px;
+  height: 380px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 2px rgba(201,168,76,0.3);
+  animation: levitate 4s ease-in-out infinite;
+  display: block;
+  margin: 0 auto;
+}
+
+/* make all images levitate */
+img { animation: levitate 4s ease-in-out infinite; }
+
+@keyframes levitate {
+  0%, 100% { transform: translateY(0) rotate(-1deg); box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 2px rgba(201,168,76,0.3); }
+  50% { transform: translateY(-22px) rotate(1deg); box-shadow: 0 55px 100px rgba(0,0,0,0.5), 0 0 40px rgba(201,168,76,0.15), 0 0 0 2px rgba(201,168,76,0.4); }
+}
+
+.glow-ring {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 30px;
+  background: radial-gradient(ellipse, rgba(201,168,76,0.3) 0%, transparent 70%);
+  animation: glowpulse 4s ease-in-out infinite;
+}
+
+@keyframes glowpulse {
+  0%, 100% { opacity: 0.6; transform: translateX(-50%) scaleX(1); }
+  50% { opacity: 0.2; transform: translateX(-50%) scaleX(0.7); }
+}
+
+.sparkle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e8c96a;
+  animation: sparkleanim 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.sparkle:nth-child(1) { top: 10%; left: -30px; animation-delay: 0s; }
+.sparkle:nth-child(2) { top: 40%; right: -25px; animation-delay: 0.8s; }
+.sparkle:nth-child(3) { top: 70%; left: -20px; animation-delay: 1.6s; }
+.sparkle:nth-child(4) { top: 20%; right: -35px; animation-delay: 0.4s; }
+
+@keyframes sparkleanim {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+  background: #f8f5ef;
+  padding: 4rem 1.5rem;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+  color: var(--blue);
+  margin-bottom: 0.4rem;
+}
+
+.section-header p {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.columns-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.col {
+  background: #fff;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.07);
+  border-top: 4px solid var(--blue);
+}
+
+.col:last-child { border-top-color: var(--gold); }
+
+.col-header-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1.5px dashed #e0d8c8;
+}
+
+.col-flag { width: 30px; height: 20px; border-radius: 3px; }
+
+.col-lang-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.col:last-child .col-lang-label { color: #a0522d; }
+
+.col-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  color: var(--blue);
+  margin-bottom: 0.7rem;
+  line-height: 1.3;
+}
+
+.col:last-child .col-heading { color: #7b341e; }
+
+.col-desc {
+  font-size: 0.85rem;
+  color: #666;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.15;
+}
+
+.plus-label { color: var(--green); }
+.minus-label { color: var(--red); }
+
+.cards-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 1.5rem; }
+
+.card-item {
+  display: flex;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.card-item.visible { opacity: 1; transform: none; }
+.card-item.plus { background: #f0fff6; border-left: 3px solid #48bb78; color: #1a4731; }
+.card-item.minus { background: #fff5f5; border-left: 3px solid #fc8181; color: #5a1f1f; }
+
+.card-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+.card-text strong { display: block; font-weight: 700; font-size: 0.85rem; }
+.card-text span { opacity: 0.7; font-size: 0.8rem; }
+
+/* scores */
+.scores-section {
+  background: var(--blue);
+  padding: 3rem 2rem;
+}
+
+.scores-inner { max-width: 700px; margin: 0 auto; }
+
+.scores-title {
+  font-family: 'Playfair Display', serif;
+  color: #fff;
+  font-size: 1.4rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.score-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.75);
+  width: 170px;
+  flex-shrink: 0;
+}
+
+.score-track {
+  flex: 1;
+  height: 7px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.score-fill {
+  height: 100%;
+  border-radius: 4px;
+  width: 0%;
+  transition: width 1.4s cubic-bezier(0.4,0,0.2,1);
+}
+
+.score-fill.g { background: #48bb78; }
+.score-fill.b { background: #63b3ed; }
+.score-fill.r { background: #fc8181; }
+.score-fill.a { background: #f6ad55; }
+
+.score-pct {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.6);
+  min-width: 36px;
+  text-align: right;
+}
+
+/* verdict */
+.verdict {
+  background: #1a2e44;
+  padding: 3rem 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.verdict-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 1.3rem 1.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+.verdict-card.visible { opacity: 1; transform: none; }
+.verdict-card .v-label { font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #e8c96a; margin-bottom: 0.7rem; }
+.verdict-card p { font-size: 0.85rem; line-height: 1.7; color: rgba(255,255,255,0.65); }
+
+/* ===== MINI GAME ===== */
+#mini-game {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  padding: 4rem 1.5rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.game-title {
+  font-family: 'Playfair Display', serif;
+  color: #fff;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  text-align: center;
+  margin-bottom: 0.4rem;
+}
+
+.game-subtitle {
+  color: rgba(255,255,255,0.45);
+  font-size: 0.9rem;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.game-stage {
+  display: none;
+  max-width: 800px;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.game-stage.active { display: flex; }
+
+/* Character */
+.character-wrap {
+  position: relative;
+  display: inline-block;
+  animation: charlevitate 3s ease-in-out infinite;
+}
+
+@keyframes charlevitate {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+.character-img {
+  width: 160px;
+  height: 200px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 50% 50% 20px 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  display: block;
+}
+
+.char-shadow {
+  width: 100px;
+  height: 16px;
+  background: radial-gradient(ellipse, rgba(0,0,0,0.4) 0%, transparent 70%);
+  margin: 8px auto 0;
+  animation: charshadow 3s ease-in-out infinite;
+}
+
+@keyframes charshadow {
+  0%, 100% { transform: scaleX(1); opacity: 0.4; }
+  50% { transform: scaleX(0.65); opacity: 0.2; }
+}
+
+.speech-bubble {
+  background: #fff;
+  color: #1a2e44;
+  border-radius: 16px 16px 16px 4px;
+  padding: 1rem 1.3rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.5;
+  max-width: 340px;
+  position: relative;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+  text-align: center;
+}
+
+.speech-bubble .emoji { font-size: 1.3rem; display: block; margin-bottom: 4px; }
+
+.wardrobe-label {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  width: 100%;
+}
+
+.choice-btn {
+  background: rgba(255,255,255,0.04);
+  border: 2px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+  display: flex;
+  flex-direction: column;
+}
+
+.choice-btn:hover {
+  border-color: rgba(201,168,76,0.6);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+}
+
+.choice-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.choice-label {
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.8);
+  text-align: center;
+  background: rgba(0,0,0,0.3);
+}
+
+/* reaction overlay */
+.reaction-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.reaction-overlay.show { opacity: 1; pointer-events: all; }
+
+.reaction-box {
+  background: #fff;
+  border-radius: 24px;
+  padding: 2.5rem;
+  max-width: 360px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.reaction-emoji { font-size: 4rem; display: block; margin-bottom: 0.8rem; }
+.reaction-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #1a2e44; margin-bottom: 0.5rem; }
+.reaction-text { font-size: 0.9rem; color: #555; line-height: 1.6; margin-bottom: 1.5rem; }
+
+.reaction-btn {
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 32px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.reaction-btn:hover { background: #2a4f7a; transform: scale(1.03); }
+
+/* final screen */
+.final-screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+  max-width: 600px;
+  width: 100%;
+}
+
+.final-screen.show { display: flex; }
+
+.final-trophy { font-size: 5rem; animation: troplyevitate 2s ease-in-out infinite; }
+
+@keyframes troplyevitate {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-14px) rotate(5deg); }
+}
+
+.final-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  color: #fff;
+}
+
+.final-sub { color: rgba(255,255,255,0.55); font-size: 0.95rem; line-height: 1.7; }
+
+.stars-row { display: flex; gap: 8px; font-size: 2.5rem; }
+
+.restart-btn {
+  background: linear-gradient(135deg, #c9a84c, #e8c96a);
+  color: #1a2e44;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 40px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 6px 30px rgba(201,168,76,0.4);
+}
+
+.restart-btn:hover { transform: scale(1.05); box-shadow: 0 10px 40px rgba(201,168,76,0.6); }
+
+/* fail */
+.fail-face { font-size: 4rem; animation: shake 0.5s ease; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+/* progress dots */
+.progress-dots {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  transition: background 0.3s;
+}
+
+.dot.done { background: #e8c96a; }
+.dot.active { background: #fff; }
+
+@media (max-width: 640px) {
+  .columns-wrap, .choice-grid, .verdict { grid-template-columns: 1fr; }
+  .col { padding: 1.4rem 1rem; }
+}
+
+/* confetti */
+.confetti-piece {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  top: -20px;
+  border-radius: 2px;
+  animation: confettiFall linear forwards;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+@keyframes confettiFall {
+  to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* character images map */
+.char-happy { border: 3px solid #48bb78; }
+.char-angry  { border: 3px solid #fc8181; }
+
+/* Dark mode tweaks */
+.dark .main-content { background: #0f1720; }
+.dark .section-header h2 { color: #e8eef6; }
+.dark .section-header p { color: #bfcbd6; }
+.dark .col { background: #10202b; box-shadow: 0 8px 40px rgba(0,0,0,0.6); border-top-color: rgba(201,168,76,0.9); }
+.dark .col-heading { color: #e8c96a; }
+.dark .col-desc { color: rgba(255,255,255,0.75); }
+.dark .card-item.plus { background: rgba(72,187,120,0.06); color: #c8f7df; }
+.dark .card-item.minus { background: rgba(252,129,129,0.04); color: #ffd6d6; }
+.dark .choice-btn { border-color: rgba(255,255,255,0.06); }
+.dark .speech-bubble { background: #0d2535; color: #e8eef6; box-shadow: 0 8px 30px rgba(0,0,0,0.6); }
+.dark .reaction-box { background: #0f2533; color: #e8eef6; }
+
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Билим · Образование · 2026</div>
+    <button id="theme-toggle" onclick="toggleDark()" aria-label="Toggle theme" title="Тёмная/Светлая тема" style="position:absolute;right:2rem;top:1.6rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);color:#fff;padding:8px 12px;border-radius:20px;cursor:pointer;font-weight:700;">🌙</button>
+    <h1>Форма — <em>Плюстары<br>жана Минустары</em></h1>
+    <p class="hero-sub">Форма — Плюсы и Минусы</p>
+    <div class="hero-flags">
+      <div class="flag-chip">
+        <svg width="24" height="16" viewBox="0 0 24 16"><rect width="24" height="16" fill="#e8112d"/><circle cx="12" cy="8" r="4.5" fill="none" stroke="#ffd100" stroke-width="1.2"/><polygon points="12,3.5 12.9,6.8 16.3,6.8 13.6,8.8 14.5,12.1 12,10.1 9.5,12.1 10.4,8.8 7.7,6.8 11.1,6.8" fill="#ffd100"/></svg>
+        Кыргызча
+      </div>
+      <div class="flag-chip">
+        <svg width="24" height="16" viewBox="0 0 24 16"><rect width="24" height="5.3" fill="#fff"/><rect y="5.3" width="24" height="5.4" fill="#0039a6"/><rect y="10.7" width="24" height="5.3" fill="#d52b1e"/></svg>
+        Русский
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+</section>
+
+<!-- ===== FLOATING UNIFORM ===== -->
+<section class="uniform-showcase">
+  <h2 class="showcase-title">Мектеп формасы</h2>
+  <p class="showcase-sub">Школьная форма · Рассмотрим подробнее</p>
+  <div class="uniform-float-wrap">
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <img class="uniform-img" src="https://komionline.ru/uploads/2015/04/conference_166_1.jpg" alt="Школьная форма">
+    <div class="glow-ring"></div>
+  </div>
+</section>
+
+<!-- ===== MAIN CONTENT ===== -->
+<section class="main-content">
+  <div class="section-header">
+    <h2>Форма жөнүндө / О форме</h2>
+    <p>Кыргызча жана Орусча · Кыргызский и Русский языки</p>
+  </div>
+
+  <div class="columns-wrap">
+    <!-- КЫРГЫЗЧА -->
+    <div class="col" id="col-ky">
+      <div class="col-header-row">
+        <svg class="col-flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#e8112d"/><circle cx="15" cy="10" r="5.5" fill="none" stroke="#ffd100" stroke-width="1.3"/><polygon points="15,4.5 16.1,8.2 20,8.2 16.9,10.4 18,14.1 15,11.9 12,14.1 13.1,10.4 10,8.2 13.9,8.2" fill="#ffd100"/></svg>
+        <span class="col-lang-label">Кыргызча</span>
+      </div>
+      <div class="col-heading">Форма дегенибиз эмне жана аны колдонуунун артыкчылыктары менен кемчиликтери</div>
+      <p class="col-desc">Форма — бул мектепте же жумуш жерлеринде кийилүүчү атайын кийим. Ал бирдиктүүлүктү жана тартипти камсыз кылат.</p>
+
+      <div class="section-label plus-label">✦ Плюстары</div>
+      <div class="cards-list">
+        <div class="card-item plus"><span class="card-icon">✓</span><div class="card-text"><strong>Теңчилик сезими</strong><span>Баардык окуучулар бирдей кийинип, социалдык айырмачылык азаят.</span></div></div>
+        <div class="card-item plus"><span class="card-icon">✓</span><div class="card-text"><strong>Тартип жана тазалык</strong><span>Форма окуучуларды тартипке жана тазалыкка үйрөтөт.</span></div></div>
+        <div class="card-item plus"><span class="card-icon">✓</span><div class="card-text"><strong>Мектепке таандыктык</strong><span>Окуучулар өз мектебине суунарлык сезет жана горурдануу пайда болот.</span></div></div>
+        <div class="card-item plus"><span class="card-icon">✓</span><div class="card-text"><strong>Убакытты үнөмдөйт</strong><span>Ар күнү "эмне кийемин?" деген маселе жоголот.</span></div></div>
+      </div>
+
+      <div class="section-label minus-label">✦ Минустары</div>
+      <div class="cards-list">
+        <div class="card-item minus"><span class="card-icon">✗</span><div class="card-text"><strong>Индивидуалдуулукту чектейт</strong><span>Окуучулар өз стилин, жеке табитин көрсөтүүгө мүмкүнчүлүк ала алышпайт.</span></div></div>
+        <div class="card-item minus"><span class="card-icon">✗</span><div class="card-text"><strong>Кымбат баасы</strong><span>Жакыр үй-бүлөлөр үчүн форма сатып алуу кыйын болушу мүмкүн.</span></div></div>
+        <div class="card-item minus"><span class="card-icon">✗</span><div class="card-text"><strong>Ыңгайсыздык</strong><span>Ысык же суук ауа-ырайда форма ар дайым ыңгайлуу боло бербейт.</span></div></div>
+        <div class="card-item minus"><span class="card-icon">✗</span><div class="card-text"><strong>Эски жана тездик менен кир болот</strong><span>Балдар активдүү болгондуктан, форма тез кирленет жана эскирет.</span></div></div>
+      </div>
+    </div>
+
+    <!-- РУССКИЙ -->
+    <div class="col" id="col-ru">
+      <div class="col-header-row">
+        <svg class="col-flag" viewBox="0 0 30 20"><rect width="30" height="6.7" fill="#fff"/><rect y="6.7" width="30" height="6.6" fill="#0039a6"/><rect y="13.3" width="30" height="6.7" fill="#d52b1e"/></svg>
+        <span class="col-lang-label" style="color:#a0522d">Русский</span>
+      </div>
+      <div class="col-heading">Что такое форма и каковы её преимущества и недостатки</div>
+      <p class="col-desc">Форма — это специальная одежда, которую носят в школах или на рабочих местах. Она обеспечивает единство и дисциплину в коллективе.</p>
+
+      <div class="section-label plus-label">✦ Плюсы</div>
+      <div class="cards-list">
+        <div class="card-item plus"><span class="card-icon">✓</span><div class="card-text"><strong>Чувство равенства</strong><span>Все ученики одеты одинаково — социальные различия сглаживаются.</span></div></div>
+        <div class="card-item plus"><span class="card-icon">✓</span><div class="card-text"><strong>Дисциплина и аккуратность</strong><span>Форма приучает учеников к порядку и опрятному внешнему виду.</span></div></div>
+        <div class="card-item plus"><span class="card-icon">✓</span><div class="card-text"><strong>Принадлежность к школе</strong><span>Ученики ощущают гордость за свою школу и причастность к коллективу.</span></div></div>
+        <div class="card-item plus"><span class="card-icon">✓</span><div class="card-text"><strong>Экономия времени</strong><span>Утром не нужно думать, что надеть — форма всегда наготове.</span></div></div>
+      </div>
+
+      <div class="section-label minus-label">✦ Минусы</div>
+      <div class="cards-list">
+        <div class="card-item minus"><span class="card-icon">✗</span><div class="card-text"><strong>Ограничивает индивидуальность</strong><span>Ученики лишены возможности выразить свой стиль и личные предпочтения.</span></div></div>
+        <div class="card-item minus"><span class="card-icon">✗</span><div class="card-text"><strong>Высокая стоимость</strong><span>Для семей с низким доходом покупка формы может стать финансовой нагрузкой.</span></div></div>
+        <div class="card-item minus"><span class="card-icon">✗</span><div class="card-text"><strong>Неудобство</strong><span>В жаркую или холодную погоду форма не всегда комфортна для носки.</span></div></div>
+        <div class="card-item minus"><span class="card-icon">✗</span><div class="card-text"><strong>Быстро пачкается и изнашивается</strong><span>Дети активны, поэтому форма загрязняется и выходит из строя быстро.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SCORES ===== -->
+<section class="scores-section">
+  <div class="scores-inner">
+    <div class="scores-title">Баалоо / Оценка</div>
+    <div class="score-row"><span class="score-name">Ыңгайлуулук / Удобство</span><div class="score-track"><div class="score-fill g" data-v="82"></div></div><span class="score-pct">82%</span></div>
+    <div class="score-row"><span class="score-name">Теңчилик / Равенство</span><div class="score-track"><div class="score-fill b" data-v="90"></div></div><span class="score-pct">90%</span></div>
+    <div class="score-row"><span class="score-name">Наркы / Стоимость</span><div class="score-track"><div class="score-fill r" data-v="55"></div></div><span class="score-pct">55%</span></div>
+    <div class="score-row"><span class="score-name">Эффективтүүлүк / Эффективность</span><div class="score-track"><div class="score-fill a" data-v="78"></div></div><span class="score-pct">78%</span></div>
+  </div>
+</section>
+
+<!-- ===== VERDICT ===== -->
+<section style="background:#1a2e44; padding: 3rem 1.5rem;">
+  <div class="verdict">
+    <div class="verdict-card">
+      <div class="v-label">Жыйынтык · КЫР</div>
+      <p>Форма — мектеп жашоосунун маанилүү бөлүгү. Ал тартип жана теңчилик алып келет, бирок индивидуалдуулукту чектеши мүмкүн. Акыр-аягы, форма билим алуу процессине жардам берет.</p>
+    </div>
+    <div class="verdict-card">
+      <div class="v-label">Вывод · РУС</div>
+      <p>Форма — важная часть школьной жизни. Она несёт дисциплину и равенство, но может ограничивать индивидуальность. В конечном счёте, форма помогает сосредоточиться на учёбе.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MINI GAME ===== -->
+<section id="mini-game">
+  <h2 class="game-title">🎮 Мини-Оюн / Мини-Игра</h2>
+  <p class="game-subtitle">Аяша өзүнө форма тандоого жардам бер! · Помоги Аяше выбрать форму!</p>
+
+  <div class="progress-dots" id="prog-dots">
+    <div class="dot active" id="d0"></div>
+    <div class="dot" id="d1"></div>
+    <div class="dot" id="d2"></div>
+    <div class="dot" id="d3"></div>
+    <div class="dot" id="d4"></div>
+  </div>
+
+  <!-- Stage 0: intro -->
+  <div class="game-stage active" id="stage-0">
+    <div class="character-wrap">
+      <img class="character-img" src="https://img-edg.joomcdn.net/b4ebc818ff1611aa52fc4d8a0f30520e80110141_original.jpeg" alt="Аяша" id="char-img">
+      <div class="char-shadow"></div>
+    </div>
+    <div class="speech-bubble">
+      <span class="emoji">😊</span>
+      Салам! Мен Аяша. Эртең мектепке биринчи жолу барам!<br>
+      <em style="font-size:0.82rem;opacity:0.6">Привет! Я Аяша. Завтра первый день в школе!</em>
+    </div>
+    <button class="restart-btn" onclick="goStage(1)">Баштоо / Начать →</button>
+  </div>
+
+  <!-- Stage 1: choose top -->
+  <div class="game-stage" id="stage-1">
+    <div class="character-wrap">
+      <img class="character-img" id="char-s1" src="https://img-edg.joomcdn.net/b4ebc818ff1611aa52fc4d8a0f30520e80110141_original.jpeg" alt="Аяша">
+      <div class="char-shadow"></div>
+    </div>
+    <div class="speech-bubble">
+      <span class="emoji">🤔</span>
+      Жогорку бөлүгүн тандаңыз!<br>
+      <em style="font-size:0.82rem;opacity:0.6">Выбери верхнюю часть формы!</em>
+    </div>
+  <div class="wardrobe-label">🚪 Шкаф · Вопрос 1 из 4</div>
+    <div class="choice-grid">
+      <button class="choice-btn" onclick="choose(1,'correct')">
+        <img class="choice-img" src="https://img-edg.joomcdn.net/b4ebc818ff1611aa52fc4d8a0f30520e80110141_original.jpeg" alt="Вариант 1">
+        <div class="choice-label">Вариант 1</div>
+      </button>
+      <button class="choice-btn" onclick="choose(1,'wrong')">
+        <img class="choice-img" src="https://bellbimbo.by/storage/app/uploads/public/649/1aa/994/6491aa99437a6550605110.jpg" alt="Вариант 2">
+        <div class="choice-label">Вариант 2 ✨</div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Stage 2: choose skirt/pants -->
+  <div class="game-stage" id="stage-2">
+    <div class="character-wrap">
+      <img class="character-img" id="char-s2" src="https://img-edg.joomcdn.net/b4ebc818ff1611aa52fc4d8a0f30520e80110141_original.jpeg" alt="Аяша">
+      <div class="char-shadow"></div>
+    </div>
+    <div class="speech-bubble">
+      <span class="emoji">👗</span>
+      Эми төмөнкү бөлүгүн тандаңыз!<br>
+      <em style="font-size:0.82rem;opacity:0.6">Теперь выбери нижнюю часть!</em>
+    </div>
+  <div class="wardrobe-label">школьный · Вопрос 2 из 4</div>
+    <div class="choice-grid">
+      <button class="choice-btn" onclick="choose(2,'wrong')">
+        <img class="choice-img" src="https://bellbimbo-shop.ru/storage/app/uploads/public/64a/c04/6a7/64ac046a70db8250132094.jpg" alt="Вариант 1">
+        <div class="choice-label">Вариант 1</div>
+      </button>
+      <button class="choice-btn" onclick="choose(2,'correct')">
+        <img class="choice-img" src="https://static.insales-cdn.com/images/products/1/352/411140448/large_as-085seryj.jpg" alt="Вариант 2">
+        <div class="choice-label">Вариант 2</div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Stage 3: choose hairstyle -->
+  <div class="game-stage" id="stage-3">
+    <div class="character-wrap">
+      <img class="character-img" id="char-s3" src="https://img-edg.joomcdn.net/b4ebc818ff1611aa52fc4d8a0f30520e80110141_original.jpeg" alt="Аяша">
+      <div class="char-shadow"></div>
+    </div>
+    <div class="speech-bubble">
+      <span class="emoji">💇‍♀️</span>
+      Прическу тандаңыз!<br>
+      <em style="font-size:0.82rem;opacity:0.6">Выбери причёску!</em>
+    </div>
+    <div class="wardrobe-label">🚪 Шкаф · Вопрос 3 из 4</div>
+    <div class="choice-grid">
+      <!-- choices rendered by JS -->
+    </div>
+  </div>
+
+  <!-- Stage 4: final choice -->
+  <div class="game-stage" id="stage-4">
+    <div class="character-wrap">
+      <img class="character-img" id="char-s4" src="https://img-edg.joomcdn.net/b4ebc818ff1611aa52fc4d8a0f30520e80110141_original.jpeg" alt="Аяша">
+      <div class="char-shadow"></div>
+    </div>
+    <div class="speech-bubble">
+      <span class="emoji">✨</span>
+      Соңку тандаңыз!<br>
+      <em style="font-size:0.82rem;opacity:0.6">Последний выбор!</em>
+    </div>
+    <div class="wardrobe-label">🚪 Шкаф · Вопрос 4 из 4</div>
+    <div class="choice-grid">
+      <!-- choices rendered by JS -->
+    </div>
+  </div>
+
+  <!-- Final win -->
+  <div class="final-screen" id="final-win">
+    <div class="final-trophy">🏆</div>
+    <div class="stars-row">⭐⭐⭐</div>
+    <h2 class="final-title" style="color:#e8c96a">Браво! Сиз жеңдиңиз!</h2>
+    <p class="final-sub" style="color:rgba(255,255,255,0.65)">
+      Аяша туура формасын тандады — ал өтө бактылуу!<br>
+      <em>Аяша выбрала правильную форму — она очень счастлива!</em>
+    </p>
+    <div style="font-size:3rem;animation:charlevitate 2s ease-in-out infinite">😄🎉</div>
+    <button class="restart-btn" onclick="restartGame()">Кайра ойноо / Играть снова 🔄</button>
+  </div>
+
+  <!-- Final medium -->
+  <div class="final-screen" id="final-medium">
+    <div class="final-trophy">🥈</div>
+    <div class="stars-row">⭐⭐</div>
+    <h2 class="final-title" style="color:#f6ad55">Жакшы — Средне</h2>
+    <p class="final-sub" style="color:rgba(255,255,255,0.65)">
+      Аяша аралаш натыйжа көрсөттү: бир нерсе туура болду, бирок бир нерсе туура эмес чыкты.<br>
+      <em>Аяша выбрала не всё идеально — она немного расстроена, но всё ещё надеется!</em>
+    </p>
+    <div style="font-size:3rem;animation:charlevitate 2s ease-in-out infinite">😕</div>
+    <button class="restart-btn" onclick="restartGame()">Кайра ойноо / Играть снова 🔄</button>
+  </div>
+
+  <!-- Final fail -->
+  <div class="final-screen" id="final-fail">
+    <div class="fail-face">😤</div>
+    <h2 class="final-title" style="color:#fc8181">Туура эмес!</h2>
+    <p class="final-sub" style="color:rgba(255,255,255,0.55)">
+      Аяша туура форманы тандай алган жок. Кайра аракет кыл!<br>
+      <em>Аяша не смогла выбрать правильную форму. Попробуй ещё раз!</em>
+    </p>
+    <div style="font-size:3rem">😠</div>
+    <button class="restart-btn" onclick="restartGame()" style="background:linear-gradient(135deg,#e05252,#f08080);box-shadow:0 6px 30px rgba(224,82,82,0.4)">Кайра ойноо / Попробовать снова 🔄</button>
+  </div>
+</section>
+
+<!-- REACTION OVERLAY -->
+<div class="reaction-overlay" id="react-overlay">
+  <div class="reaction-box">
+    <span class="reaction-emoji" id="react-emoji">😊</span>
+    <div class="reaction-title" id="react-title">Жакшы!</div>
+    <div class="reaction-text" id="react-text"></div>
+    <button class="reaction-btn" id="react-btn" onclick="nextStage()">Улантуу / Продолжить →</button>
+  </div>
+</div>
+
+<script>
+let score = 0;
+let pendingStage = 0;
+let wrongCount = 0;
+
+const choicesData = {
+  1: [
+    {img: 'https://img-edg.joomcdn.net/b4ebc818ff1611aa52fc4d8a0f30520e80110141_original.jpeg', label: 'Вариант 1', correct: true},
+    {img: 'https://bellbimbo.by/storage/app/uploads/public/649/1aa/994/6491aa99437a6550605110.jpg', label: 'Вариант 2 ✨', correct: false}
+  ],
+  2: [
+    {img: 'https://bellbimbo-shop.ru/storage/app/uploads/public/64a/c04/6a7/64ac046a70db8250132094.jpg', label: 'Вариант 1', correct: false},
+    {img: 'https://static.insales-cdn.com/images/products/1/352/411140448/large_as-085seryj.jpg', label: 'Вариант 2', correct: true}
+  ],
+  3: [
+    {img: 'https://www.tufishop.com.ua/images/thumbnails/1000/1000/detailed/176/5555-min.webp', label: 'Причёска 1', correct: false},
+    {img: 'https://lh7-rt.googleusercontent.com/docsz/AD_4nXcWRDwwi3hvhBYxJPxpAxh20ODqmK60kusdoqEvLsIcycwDO4uIq2B7MD-Rq6qLB8og0bfpUcGzutMYv7hN_Ng6FIA5xJMu25KnDSYik05U5bK_v8-M36lTXcxbdLVvDD9oSGYPNw?key=jJktO3H7OrPxyCj8DsUzUg', label: 'Причёска 2', correct: true}
+  ],
+  4: [
+    {img: 'https://ae04.alicdn.com/kf/S8bd864ad09a24c39a110ee52a68f801bi.jpg_480x480.jpg', label: 'Вариант 1', correct: false},
+    {img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQX3ROZpLR2zFwdujAWkC5Md6KvM_bICdYpkA&s', label: 'Вариант 2', correct: true}
+  ]
+};
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function renderChoices(stage) {
+  const stageEl = document.getElementById('stage-' + stage);
+  if (!stageEl) return;
+  const grid = stageEl.querySelector('.choice-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  const items = choicesData[stage] ? [...choicesData[stage]] : [];
+  shuffle(items);
+  items.forEach(it => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.onclick = () => choose(stage, it.correct ? 'correct' : 'wrong');
+    const img = document.createElement('img');
+    img.className = 'choice-img';
+    img.src = it.img;
+    img.alt = it.label;
+    const lbl = document.createElement('div');
+    lbl.className = 'choice-label';
+    lbl.textContent = it.label;
+    btn.appendChild(img);
+    btn.appendChild(lbl);
+    grid.appendChild(btn);
+  });
+}
+
+function goStage(n) {
+  document.querySelectorAll('.game-stage').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.final-screen').forEach(s => s.classList.remove('show'));
+  const el = document.getElementById('stage-' + n);
+  if (el) el.classList.add('active');
+  // render choices for this stage if needed
+  if (n >= 1 && n <= 4) renderChoices(n);
+  // update dots
+  [0,1,2,3,4].forEach(i => {
+    const d = document.getElementById('d' + i);
+    if (!d) return;
+    d.className = 'dot';
+    if (i < n) d.classList.add('done');
+    if (i === n) d.classList.add('active');
+  });
+  document.getElementById('mini-game').scrollIntoView({behavior:'smooth'});
+}
+
+function choose(stage, result) {
+  const overlay = document.getElementById('react-overlay');
+  const emoji = document.getElementById('react-emoji');
+  const title = document.getElementById('react-title');
+  const text = document.getElementById('react-text');
+
+  const charImg = document.getElementById('char-s' + stage) || document.getElementById('char-img');
+
+  if (result === 'correct') {
+    score++;
+    if (charImg) { charImg.classList.remove('char-angry'); charImg.classList.add('char-happy'); }
+    emoji.textContent = '😄';
+    title.textContent = 'Туура! Молодец!';
+    text.innerHTML = 'Аяша кубанып кетти! Бул вариант ага жакты!<br><em style="font-size:0.85rem;opacity:0.7">Аяша обрадовалась! Этот вариант ей подошёл!</em>';
+  } else {
+    wrongCount++;
+    if (charImg) { charImg.classList.remove('char-happy'); charImg.classList.add('char-angry'); }
+    emoji.textContent = '😠';
+    title.textContent = 'Туура эмес...';
+    text.innerHTML = 'Аяша нааразы болуп кетти! Башка вариант жакшыраак болмок...<br><em style="font-size:0.85rem;opacity:0.7">Аяша расстроилась! Другой вариант подошёл бы лучше...</em>';
+  }
+
+  pendingStage = stage + 1;
+  overlay.classList.add('show');
+}
+
+function nextStage() {
+  document.getElementById('react-overlay').classList.remove('show');
+  if (pendingStage <= 4) {
+    goStage(pendingStage);
+  } else {
+    showFinal();
+  }
+}
+
+function showFinal() {
+  document.querySelectorAll('.game-stage').forEach(s => s.classList.remove('active'));
+  document.getElementById('prog-dots').style.display = 'none';
+  if (score >= 3) {
+    document.getElementById('final-win').classList.add('show');
+    spawnConfetti();
+  } else if (score === 2) {
+    document.getElementById('final-medium').classList.add('show');
+  } else {
+    document.getElementById('final-fail').classList.add('show');
+  }
+  document.getElementById('mini-game').scrollIntoView({behavior:'smooth'});
+}
+
+function restartGame() {
+  score = 0;
+  wrongCount = 0;
+  pendingStage = 0;
+  document.getElementById('prog-dots').style.display = 'flex';
+  document.querySelectorAll('.final-screen').forEach(s => s.classList.remove('show'));
+  goStage(0);
+}
+
+function spawnConfetti() {
+  const colors = ['#e8c96a','#63b3ed','#48bb78','#fc8181','#f6ad55','#fff'];
+  for (let i = 0; i < 60; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.cssText = `
+      left: ${Math.random()*100}vw;
+      background: ${colors[Math.floor(Math.random()*colors.length)]};
+      width: ${6 + Math.random()*8}px;
+      height: ${6 + Math.random()*8}px;
+      border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+      animation-duration: ${1.5 + Math.random()*2}s;
+      animation-delay: ${Math.random()*1}s;
+    `;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 4000);
+  }
+}
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.card-item').forEach((el, i) => {
+        setTimeout(() => el.classList.add('visible'), i * 80);
+      });
+      entry.target.querySelectorAll('.verdict-card').forEach((el, i) => {
+        setTimeout(() => el.classList.add('visible'), 200 + i * 150);
+      });
+      entry.target.querySelectorAll('.score-fill').forEach(bar => {
+        setTimeout(() => { bar.style.width = bar.dataset.v + '%'; }, 300);
+      });
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('#col-ky, #col-ru, .verdict, .scores-inner').forEach(el => observer.observe(el));
+
+// Theme toggle
+function applyTheme(isDark) {
+  document.body.classList.toggle('dark', !!isDark);
+  const btn = document.getElementById('theme-toggle');
+  if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+}
+
+function toggleDark() {
+  const isDark = !document.body.classList.contains('dark');
+  applyTheme(isDark);
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+}
+
+// init
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('theme');
+  applyTheme(saved === 'dark');
+});
+</script>
+</body>
+</html>
